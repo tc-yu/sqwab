@@ -61,7 +61,8 @@ jobs:
       working-directory: ./wa-sqlite
       run: |
         make ${{inputs.make_args}}
-        (cd dist; tar czf ../wa-sqlite.dist.tgz .)
+        sed -i '/^dist/d' .gitignore
+        npm pack
 
     # Package
     - name: Create release

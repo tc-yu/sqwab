@@ -61,7 +61,6 @@ jobs:
       working-directory: ./wa-sqlite
       run: |
         make ${{inputs.make_args}}
-        sed -i '/^dist/d' .gitignore
         npm pack
 
     # Package
